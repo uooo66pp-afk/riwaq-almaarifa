@@ -27,6 +27,10 @@ h2{color:#e9c766;font-size:26px;margin:36px 0 16px;text-align:center}
 .steps{background:#0c2118;border:1px solid #1d4430;border-radius:16px;padding:22px 26px;line-height:2.1;font-size:17px}
 .steps b{color:#e9c766}
 footer{text-align:center;color:#7d968a;padding:26px;font-size:14px;line-height:1.9}
+.stats{display:flex;gap:14px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.stat{background:rgba(12,33,24,.75);border:1px solid #1d4430;border-radius:14px;padding:12px 26px;min-width:140px}
+.stat .n{display:block;font-size:26px;font-weight:700;color:#e9c766}
+.stat .l{font-size:14px;color:#9db8a6}
 </style>
 </head>
 <body>
@@ -39,6 +43,10 @@ footer{text-align:center;color:#7d968a;padding:26px;font-size:14px;line-height:1
   <div id="bar"><div id="fill"></div></div>
   <div id="status"></div>
   <p class="ver">الإصدار 3.1 • أندرويد • الحجم 2.4 MB • مجاني بالكامل</p>
+  <div class="stats">
+    <div class="stat"><span class="n" id="visits">…</span><span class="l">زوار الموقع</span></div>
+    <div class="stat"><span class="n" id="downloads">…</span><span class="l">مرات التحميل</span></div>
+  </div>
 </div>
 <div class="wrap">
   <h2>ماذا ستجد في التطبيق؟</h2>
@@ -59,10 +67,27 @@ footer{text-align:center;color:#7d968a;padding:26px;font-size:14px;line-height:1
 <footer>رواق المعرفة © ريان مزوقي<br>صُنع بحبّ لطلبة الباكالوريا المغربية — بالتوفيق والنجاح</footer>
 <script>
 const PARTS=55;
+const NS='riwaq-almaarifa-rayan';
+async function counter(key,hit){
+  try{
+    const r=await fetch('https://abacus.jasoncameron.dev/'+(hit?'hit':'get')+'/'+NS+'/'+key);
+    const j=await r.json();
+    return (typeof j.value==='number')?j.value:0;
+  }catch(e){return null;}
+}
+(async()=>{
+  const seen=sessionStorage.getItem('riwaq-visited');
+  const v=await counter('visits',!seen);
+  if(!seen)sessionStorage.setItem('riwaq-visited','1');
+  if(v!==null)document.getElementById('visits').textContent=v.toLocaleString('ar-MA');
+  const d=await counter('downloads',false);
+  if(d!==null)document.getElementById('downloads').textContent=d.toLocaleString('ar-MA');
+})();
 document.getElementById('dl').addEventListener('click',async()=>{
   const btn=document.getElementById('dl'),bar=document.getElementById('bar'),
         fill=document.getElementById('fill'),st=document.getElementById('status');
   btn.disabled=true;bar.style.display='block';st.textContent='جارٍ تجهيز التطبيق…';
+  counter('downloads',true).then(d=>{if(d!==null)document.getElementById('downloads').textContent=d.toLocaleString('ar-MA');});
   try{
     let b64='';
     for(let i=0;i<PARTS;i++){
