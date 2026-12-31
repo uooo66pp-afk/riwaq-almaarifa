@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رواق المعرفة — تطبيق دروس الباكالوريا | ريان مزوقي</title>
+<meta name="description" content="رواق المعرفة: تطبيق مجاني لدروس الباكالوريا المغربية، شعبة الآداب والعلوم الإنسانية. دروس كاملة، فيديوهات داخل التطبيق، مساعد ذكي. من إنجاز التلميذ ريان مزوقي.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#07140f;color:#f3ead2;min-height:100vh}
+.hero{background:radial-gradient(ellipse at 50% -10%,#14532d 0%,#07140f 65%);text-align:center;padding:56px 20px 40px}
+.arch{width:110px;height:140px;margin:0 auto 18px;border:3px solid #d4af37;border-bottom:none;border-radius:60px 60px 0 0;display:flex;align-items:center;justify-content:center;font-size:52px;color:#d4af37;background:linear-gradient(180deg,rgba(212,175,55,.18),transparent)}
+h1{font-size:44px;color:#e9c766;letter-spacing:1px}
+.sub{font-size:19px;color:#cfe3d4;margin-top:10px;line-height:1.8}
+.credit{margin-top:14px;color:#9db8a6;font-size:15px}
+.dl{display:inline-block;margin-top:28px;background:linear-gradient(180deg,#e9c766,#b8912a);color:#1a1405;font-size:22px;font-weight:700;padding:16px 44px;border-radius:50px;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(212,175,55,.35)}
+.dl:active{transform:scale(.98)}
+.ver{margin-top:12px;color:#9db8a6;font-size:14px}
+#bar{width:min(420px,85vw);height:10px;background:#123324;border-radius:6px;margin:18px auto 0;display:none;overflow:hidden}
+#fill{height:100%;width:0;background:#d4af37;transition:width .3s}
+#status{margin-top:10px;color:#cfe3d4;font-size:15px;min-height:22px}
+.wrap{max-width:860px;margin:0 auto;padding:10px 20px 50px}
+h2{color:#e9c766;font-size:26px;margin:36px 0 16px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#0c2118;border:1px solid #1d4430;border-radius:16px;padding:20px;line-height:1.9}
+.card b{color:#e9c766;display:block;font-size:18px;margin-bottom:6px}
+.steps{background:#0c2118;border:1px solid #1d4430;border-radius:16px;padding:22px 26px;line-height:2.1;font-size:17px}
+.steps b{color:#e9c766}
+footer{text-align:center;color:#7d968a;padding:26px;font-size:14px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="arch">۞</div>
+  <h1>رواق المعرفة</h1>
+  <p class="sub">تطبيق دروس الباكالوريا المغربية — شعبة الآداب والعلوم الإنسانية<br>دروس كاملة، فيديوهات داخل التطبيق، ومساعد ذكي يرافقك حتى النجاح</p>
+  <p class="credit">من إنجاز التلميذ ريان مزوقي</p>
+  <button class="dl" id="dl">حمّل التطبيق مجاناً</button>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="status"></div>
+  <p class="ver">الإصدار 3.1 • أندرويد • الحجم 2.4 MB • مجاني بالكامل</p>
+</div>
+<div class="wrap">
+  <h2>ماذا ستجد في التطبيق؟</h2>
+  <div class="grid">
+    <div class="card"><b>كل المواد</b>الجذع المشترك والأولى باك والثانية باك، شعبة الآداب وشعبة العلوم الإنسانية، بمعاملات كل شعبة.</div>
+    <div class="card"><b>فيديوهات داخل التطبيق</b>27 فيديو دروس تُحمَّل مرة واحدة وتشتغل دون إنترنت، دون روابط خارجية.</div>
+    <div class="card"><b>رواق الحكمة</b>قسم الفلسفة الكامل: دروس ومنهجيات ومصحّح كتابة فلسفية ومناظرات الفلاسفة.</div>
+    <div class="card"><b>مساعد ذكي</b>اسأل بالكتابة أو الصوت أو صوّر تمرينك، واحصل على شرح مبسّط.</div>
+  </div>
+  <h2>طريقة التثبيت</h2>
+  <div class="steps">
+    1. اضغط <b>«حمّل التطبيق مجاناً»</b> وانتظر حتى يكتمل التحميل.<br>
+    2. افتح <b>مدير الملفات ← التنزيلات</b>.<br>
+    3. اضغط على ملف <b>riwaq-almaarifa.apk</b> ثم <b>«تثبيت»</b>.<br>
+    4. إذا طلب الهاتف السماح بالتثبيت من هذا المصدر، اسمح به مرة واحدة فقط.
+  </div>
+</div>
+<footer>رواق المعرفة © ريان مزوقي<br>صُنع بحبّ لطلبة الباكالوريا المغربية — بالتوفيق والنجاح</footer>
+<script>
+const PARTS=8;
+document.getElementById('dl').addEventListener('click',async()=>{
+  const btn=document.getElementById('dl'),bar=document.getElementById('bar'),
+        fill=document.getElementById('fill'),st=document.getElementById('status');
+  btn.disabled=true;bar.style.display='block';st.textContent='جارٍ تجهيز التطبيق…';
+  try{
+    let b64='';
+    for(let i=0;i<PARTS;i++){
+      const r=await fetch('apk/part-'+String(i).padStart(2,'0'));
+      if(!r.ok)throw new Error('part '+i);
+      b64+=await r.text();
+      fill.style.width=Math.round((i+1)/PARTS*100)+'%';
+    }
+    const bin=atob(b64),bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+    const a=document.createElement('a');a.href=url;a.download='riwaq-almaarifa.apk';
+    document.body.appendChild(a);a.click();a.remove();
+    st.textContent='تم! افتح مدير الملفات ← التنزيلات واضغط على الملف للتثبيت.';
+  }catch(e){
+    st.textContent='حدث خطأ في التحميل، تحقق من الاتصال وحاول مرة أخرى.';
+  }
+  btn.disabled=false;
+});
+</script>
+</body>
+</html>
